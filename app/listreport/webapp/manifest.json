@@ -1,0 +1,164 @@
+{
+  "_version": "1.81.0",
+  "sap.app": {
+    "id": "listreport",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:lrop",
+      "version": "1.20.2",
+      "toolsId": "29d84007-09ea-45db-b707-bc35dd4936ce"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/odata/v4/bgsw/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "odataVersion": "4.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.144.1",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.fe.templates": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "listreport.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "earlyRequests": true
+        }
+      },
+      "@i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "uri": "i18n/i18n.properties"
+      }
+    },
+    "resources": {
+      "css": []
+    },
+    "routing": {
+      "config": {},
+      "routes": [
+        {
+          "pattern": ":?query:",
+          "name": "ParticipantsList",
+          "target": "ParticipantsList"
+        },
+        {
+          "pattern": "Participants({key}):?query:",
+          "name": "ParticipantsObjectPage",
+          "target": "ParticipantsObjectPage"
+        }
+      ],
+      "targets": {
+        "ParticipantsList": {
+          "type": "Component",
+          "id": "ParticipantsList",
+          "name": "sap.fe.templates.ListReport",
+          "options": {
+            "settings": {
+              "contextPath": "/Participants",
+              "variantManagement": "Page",
+              "navigation": {
+                "Participants": {
+                  "detail": {
+                    "route": "ParticipantsObjectPage"
+                  }
+                }
+              },
+              "controlConfiguration": {
+                "@com.sap.vocabularies.UI.v1.LineItem": {
+                  "tableSettings": {
+                    "type": "ResponsiveTable"
+                  }
+                }
+              },
+              "content": {
+                "header": {
+                  "actions": {
+                    "MigrationUpload": {
+                      "press": "listreport.ext.controller.UploadMF.UploadMigM",
+                      "visible": true,
+                      "enabled": true,
+                      "text": "{i18n>Upload}"
+                    },
+                    "DownloadTemplate": {
+                      "press": "listreport.ext.controller.UploadMF.DownloadTemplate",
+                      "visible": true,
+                      "enabled": true,
+                      "text": "{i18n>downloadTemplate}"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "ParticipantsObjectPage": {
+          "type": "Component",
+          "id": "ParticipantsObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "editableHeaderContent": false,
+              "contextPath": "/Participants"
+            }
+          }
+        }
+      }
+    }
+  },
+  "sap.fiori": {
+    "registrationIds": [],
+    "archeType": "transactional"
+  },
+  "sap.fe": {
+    "app": {
+      "enableLazyLoading": true
+    }
+  }
+}
